@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AFTERBURN - The Visualisation</title>
+    <link rel="stylesheet" href="src/style.scss">
+    <link rel="stylesheet" href="https://use.typekit.net/hxm1ceu.css">
+  </head>
+  <body class="body__visu">
+
+    <header>
+      <nav class="menu">
+          <a class="menu__logo menu__logo--green" href="index.html"></a>
+          <ul class="menu__links menu__links--hidden">
+              <li><a class="menu__links--el menu__links--el-green menu__links--el-active active__green" href="steps.html">The Anatomy</a></li>
+              <li><a class="menu__links--el menu__links--el-green" href="visualisation.html">The Visualisation</a></li>
+              <li><a class="menu__links--el menu__links--el-green" href="#projects">The Facts</a></li>
+          </ul> 
+          <button class="menu__burger">
+              <svg width="34" height="23" viewBox="0 0 34 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1.87501 22.5C1.34376 22.5 0.898757 22.32 0.540007 21.96C0.181257 21.6 0.00125647 21.155 6.46551e-06 20.625C-0.00124353 20.095 0.178757 19.65 0.540007 19.29C0.901257 18.93 1.34626 18.75 1.87501 18.75H31.875C32.4063 18.75 32.8519 18.93 33.2119 19.29C33.5719 19.65 33.7513 20.095 33.75 20.625C33.7488 21.155 33.5688 21.6006 33.21 21.9619C32.8513 22.3231 32.4063 22.5025 31.875 22.5H1.87501ZM1.87501 13.125C1.34376 13.125 0.898757 12.945 0.540007 12.585C0.181257 12.225 0.00125647 11.78 6.46551e-06 11.25C-0.00124353 10.72 0.178757 10.275 0.540007 9.915C0.901257 9.555 1.34626 9.375 1.87501 9.375H31.875C32.4063 9.375 32.8519 9.555 33.2119 9.915C33.5719 10.275 33.7513 10.72 33.75 11.25C33.7488 11.78 33.5688 12.2256 33.21 12.5869C32.8513 12.9481 32.4063 13.1275 31.875 13.125H1.87501ZM1.87501 3.75C1.34376 3.75 0.898757 3.57 0.540007 3.21C0.181257 2.85 0.00125647 2.405 6.46551e-06 1.875C-0.00124353 1.345 0.178757 0.9 0.540007 0.54C0.901257 0.18 1.34626 0 1.87501 0H31.875C32.4063 0 32.8519 0.18 33.2119 0.54C33.5719 0.9 33.7513 1.345 33.75 1.875C33.7488 2.405 33.5688 2.85062 33.21 3.21187C32.8513 3.57312 32.4063 3.7525 31.875 3.75H1.87501Z" fill="#fafafa"/>
+              </svg>
+          </button>
+      </nav>
+    </header>
+
+    <div class="title">
+      <h1 class="title__big">seen from <span>above</span></h1>
+      <p class="title__text">Each point is a fire detected by satellite. Move&nbsp;through time, zoom from the world to a single country, and&nbsp;set&nbsp;the&nbsp;year. </p>
+    </div>
+
+    <section class="visu">
+      <div class="visu__map" id="map"></div>
+    
+      <div class="visu__selects">
+        <div class="visu__selects--field">
+          <label class="visu__selects--field-label" for="year">Pick a Year</label>
+          <select class="visu__selects--field-dropdown" id="year"></select>
+        </div>
+    
+        <div class="visu__selects--field visu__selects--month">
+          <label class="visu__selects--field-label" for="month">Pick a Month</label>
+          <div class="visu__selects--field-month">
+            <div class="control">
+              <div class="ticks"></div>
+              <input class="range" id="month" type="range" min="1" max="12" step="1" value="7">
+            </div>
+            <output class="value" for="month">JAN</output>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="num">
+      <h2 class="num__title">
+        <span>—</span> the <span class="green num__title--span">numbers</span></h2>
+
+      <div class="num__data">
+        <div class="num__data--el">
+          <span class="el__title">detections</span>
+          <span class="el__num green">2342</span>
+        </div>
+        <div class="num__data--el">
+          <span class="el__title">active days</span>
+          <span class="el__num green">2342</span>
+        </div>
+        <div class="num__data--el">
+          <span class="el__title">peak day</span>
+          <span class="el__num green">2342</span>
+        </div>
+        <div class="num__data--el">
+          <span class="el__title">burned area</span>
+          <span class="el__num green">2342</span>
+        </div>
+      </div>
+
+      <div class="num__graph">
+        <div class="num__graph--el">
+          <span class="el__title">day by day</span>
+          <div class="el__graph"></div>
+          <span class="el__sub">Peak Day: <span></span></span>
+        </div>
+        <div class="num__graph--el">
+          <span class="el__title">same month, other years</span>
+          <div class="el__graph"></div>
+          <span class="el__sub">Peak : <span></span></span>
+        </div>
+        <div class="num__graph--el">
+          <span class="el__title">most detections</span>
+          <div class="el__graph"></div>
+        </div>
+      </div>
+
+      <div class="num__read">
+        <h3>How to read this map</h3>
+        <p>Each dot is a satellite detection, not a single fire. A sensor picks up the heat of an active fire. One large fire can appear as dozens of dots, and a day without dots does not mean a day without fire.</p>
+        <p>What the map cannot see. A satellite passes over each place about twice a day, so short fires can be missed. Very small fires, and fires hidden by thick cloud or smoke, may not be detected either.</p>
+        <p>Not every dot is a wildfire. Some detections come from agricultural burning, prescribed fires or industrial heat. [Detections flagged as non-vegetation sources are removed.]</p>
+        <p>How to use it. Choose a year and a month, then slide through the days. Zoom from the world to a continent or a country. Compare the same month across years: comparing different months is misleading, because fire seasons differ.</p>
+        <p>Two different measures. “Detections” counts satellite points. </p>
+        <p>“Burned area” is a separate measurement, in hectares, from another satellite product. One cannot be converted into the other.</p>
+      </div>
+      <div class="num__read">
+        <h3>Credits</h3>
+      </div>
+    </section>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

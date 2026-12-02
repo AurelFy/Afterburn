@@ -1,5 +1,7 @@
 node_modules/
 frontend/dist/
 config.php
+config.production.php
 data/
+scripts/
 .DS_Store
