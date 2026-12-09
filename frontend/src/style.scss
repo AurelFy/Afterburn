@@ -576,6 +576,7 @@ header.header--hidden {
 
   &__selects {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     gap: 16px;
 
@@ -600,6 +601,7 @@ header.header--hidden {
         color: #FAFAFA;
         border-radius: 5px;
         font-size: 14px;
+        max-width: 120px;
       }
 
       &-month {
@@ -682,6 +684,8 @@ header.header--hidden {
 }
 
 .num {
+  width: 100%;
+  min-width: 0;
   padding: 40px 16px;
 
   &__title {
@@ -727,6 +731,65 @@ header.header--hidden {
         font-style: italic;
 
       }
+
+      & .el__graph {
+        width: 100%;
+        aspect-ratio: 16/9;
+      }
+    }
+  }
+
+  &__graph {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    &--el {
+      background-color: rgba(61, 220, 122, 0.25);
+      padding: 32px 16px;
+      border-radius: 10px;
+      border: 2px solid #3DDC7A;
+
+      & .el__title {
+        text-transform: uppercase;
+        opacity: 75%;
+        font-size: 14px;
+      }
+
+      & .el__graph {
+        margin: 16px 0;
+        width: 100%;
+        height: 160px;
+
+        &--country {
+          display: grid;
+          grid-template-columns: max-content 1fr;  
+          align-items: center;
+          gap: 16px;    
+          height: auto; 
+          
+          & .el__country-name {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.1;
+            color: #fafafa;
+          }
+          
+          & .el__country-bar {
+            display: block;
+            height: 16px;
+            width: var(--w);                         
+            background: rgba(111, 220, 125, 0.75);
+          }
+        }
+      }
+
+      & .el__sub {
+        font-size: 12px;
+        opacity: 75%;
+      }
     }
   }
 
@@ -735,6 +798,7 @@ header.header--hidden {
     border: 2px solid #3DDC7A;
     border-radius: 10px;
     padding: 16px;
+    margin-top: 64px;
 
     & h3 {
       font-size: 16px;

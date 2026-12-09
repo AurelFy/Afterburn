@@ -6,6 +6,8 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { Chart, LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip, BarController, BarElement } from 'chart.js';
+Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Tooltip, BarController, BarElement);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -129,8 +131,12 @@ if (introAnat) {
 
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
-// Les données du test ne couvrent que les États-Unis : la carte démarre là
-const map = L.map('map', { minZoom: 1 }).setView([39, -98], 4);
+const map = L.map('map', {
+  preferCanvas: true,
+  minZoom: 2,
+  maxBounds: [[-85, -180], [85, 180]],
+  maxBoundsViscosity: 1,
+}).setView([20, 0], 2);
 
 const key = import.meta.env.VITE_CARTO_KEY;
 
@@ -139,37 +145,233 @@ L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?
   maxZoom: 20,
 }).addTo(map);
 
-const firesLayer = L.layerGroup().addTo(map); // les cercles du mois affiché
+const firesLayer = L.layerGroup().addTo(map); 
 let lastRequest = 0;
+
+
+async function loadFires(year, month) {
+  const res = await fetch(`./api/fires.php?year=${year}&month=${month}`);
+  if (!res.ok) throw new Error(`API fires ${res.status}`);
+  return res.json();
+}
+
+async function loadStats(year, month) {
+  const res = await fetch(`./api/month_stats.php?year=${year}&month=${month}`);
+  if (!res.ok) throw new Error(`API stats ${res.status}`);
+  return res.json();
+}
+
+const detectionsEl = document.querySelector('.el__num--detections');
+const activeDaysEl = document.querySelector('.el__num--active');
+const peakDayEl = document.querySelector('.el__num--peak')
+
+
+
+// graph jour par jour avce le peak en évidence //
+
+const bydayEl = document.querySelector('.el__graph--byday');
+const bydayCanvas = document.createElement('canvas');
+bydayEl.appendChild(bydayCanvas);
+
+let bydayChart = null;
+
+function showByDay(s) {
+  const counts = Array(s.days_in_month).fill(null);
+  s.daily.forEach((d) => { counts[Number(d.date.slice(8, 10)) - 1] = d.n; });
+
+  const labels = counts.map((_, i) => i + 1);
+  const peakIndex = s.peak_date ? Number(s.peak_date.slice(8, 10)) - 1 : -1;
+  const radius = counts.map((_, i) => (i === peakIndex ? 7 : 0)); 
+
+  if (bydayChart) {
+    bydayChart.data.labels = labels;
+    bydayChart.data.datasets[0].data = counts;
+    bydayChart.data.datasets[0].pointRadius = radius;
+    bydayChart.data.datasets[0].pointHoverRadius = radius.map((r) => r || 4);
+    bydayChart.update();
+    return;
+  }
+
+  bydayChart = new Chart(bydayCanvas, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        data: counts,
+        borderColor: '#3DDC7A',       
+        borderWidth: 4,
+        tension: 0,                   
+        spanGaps: false,              
+        pointRadius: radius,
+        pointHoverRadius: radius.map((r) => r || 4),
+        pointBackgroundColor: '#3DDC7A',   
+        pointBorderColor: '#fafafa',
+        pointBorderWidth: 2,
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 400 },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (items) => `Day ${items[0].label}`,
+            label: (item) => `${item.parsed.y.toLocaleString('en-US')} detections`,
+          },
+        },
+      },
+      layout: { padding: { top: 10, right: 10 } },  
+      scales: {
+        x: {
+          display: true,
+          grid: { display: false },
+          border: { color: 'rgba(255, 255, 255, 0.35)' },   
+          ticks: {
+            color: '#c9c9c4',
+            font: { size: 12 },
+            maxTicksLimit: 6,      
+            maxRotation: 0,
+          },
+        },
+        y: {
+          display: false,
+        },
+      },
+    },
+  });
+}
+
+
+
+// graph comparatif entre un même mois sur plusieurs années, en fonction du mois choisit
+const sameYearsEl = document.querySelector('.el__graph--sameyears');
+const sameYearsCanvas = document.createElement('canvas');
+sameYearsEl.appendChild(sameYearsCanvas);
+
+let sameYearsChart = null;
+
+function showSameYears(s) {
+  const labels = s.same_month_years.map((y) => y.year);
+  const values = s.same_month_years.map((y) => y.n);
+  const colors = s.same_month_years.map((y) => y.year === s.year ? 'rgba(111, 220, 125, 1)' : 'rgba(111, 220, 125, 0.5)');
+
+  if (sameYearsChart) {
+    sameYearsChart.data.labels = labels;
+    sameYearsChart.data.datasets[0].data = values;
+    sameYearsChart.data.datasets[0].backgroundColor = colors;
+    sameYearsChart.update();
+    return;
+  }
+
+  sameYearsChart = new Chart(sameYearsCanvas, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        data: values,
+        backgroundColor: colors,
+        borderRadius: 3,
+        barPercentage: 0.35,   
+      }],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 400 },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (item) => `${item.parsed.y.toLocaleString('en-US')} detections`,
+          },
+        },
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { color: 'rgba(255, 255, 255, 0.35)' },
+          ticks: { color: '#c9c9c4', font: { size: 12 } },
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(255, 255, 255, 0.08)' },
+          border: { display: false },
+          ticks: {
+            color: '#c9c9c4',
+            font: { size: 12 },
+            maxTicksLimit: 4,
+            callback: (v) => (v >= 1e6 ? `${v / 1e6}M` : v >= 1e3 ? `${v / 1e3}k` : v),
+          },
+        },
+      },
+    },
+  });
+}
+
+
+
+const countryEl = document.querySelector('.el__graph--country');
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+const SHORT_NAMES = { CD: 'DRC', CG: 'Congo', US: 'USA', GB: 'UK', RU: 'Russia' };   
+
+function countryName(code) {
+  if (SHORT_NAMES[code]) return SHORT_NAMES[code];
+  try { return regionNames.of(code) || code; } catch { return code; }
+}
+
+function showCountries(s) {
+  const top = s.top_countries;
+  const max = top.length ? top[0].n : 1; 
+
+  countryEl.innerHTML = top.map((c) => `
+    <span class="el__country-name">${countryName(c.code)}</span>
+    <span class="el__country-bar" style="--w: ${(c.n / max) * 100}%"></span>
+  `).join('');
+}
+
+
+function showStats(s) {
+  detectionsEl.textContent = s.detections.toLocaleString('en-US'); 
+  activeDaysEl.textContent = s.active_days;
+  peakDayEl.textContent = s.peak_date
+  ? new Date(`${s.peak_date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  : '-';
+  showByDay(s); 
+  showSameYears(s);
+  showCountries(s);
+}
 
 async function showMonth(year, month) {
   const id = ++lastRequest;
   try {
-    const res = await fetch(`./api/fires.php?year=${year}&month=${month}`);
-    if (!res.ok) throw new Error(`API ${res.status}`);
-    const cells = await res.json();
+    const [cells, stats] = await Promise.all([
+      loadFires(year, month),
+      loadStats(year, month),
+    ]);
 
-    if (id !== lastRequest) return; // une demande plus récente est partie entre-temps
+    if (id !== lastRequest) return; 
 
-    console.log(`${cells.length} zones reçues pour ${month}/${year}`);
+    showStats(stats);
 
     firesLayer.clearLayers();
     cells.forEach((c) => {
       L.circleMarker([c.lat, c.lon], {
-        radius: Math.min(3 + Math.sqrt(c.n), 20), // plus de détections = plus grand
+        radius: Math.min(3 + Math.sqrt(c.n), 20),
         stroke: false,
-        fillColor: '#3DDC7A',
+        fillColor: '#C2410C',
         fillOpacity: 0.55,
       }).addTo(firesLayer);
     });
   } catch (err) {
-    console.error('Impossible de charger les feux :', err);
+    console.error('Impossible de charger les données :', err);
   }
 }
 
 map.scrollWheelZoom.disable();
 
-/////// Sélecteurs année / mois //////
+/////// sélecteurs années et mois //////
 
 function initPicker({ years, year, month, onChange }) {
   const yearEl  = document.querySelector('#year');
