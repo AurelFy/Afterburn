@@ -41,23 +41,50 @@ gsap.ticker.lagSmoothing(0);
 
 
 /// cache/montre le menu ///
-var menuBtn = document.querySelector(".menu__burger");
-var menu = document.querySelector(".menu__links");
-var menuLinks = document.querySelectorAll(".menu__links--el");
+const menuBtn = document.querySelector(".menu__burger");
+const menu = document.querySelector(".menu__links");
+const menuLinks = document.querySelectorAll(".menu__links--el");
 
-if (menuBtn && menu) {
-  menuBtn.addEventListener("click", function () {
-    menu.classList.toggle("menu__links--hidden");
-  });
-}
+menuBtn.addEventListener("click", () => {
 
-if (menu && menuLinks.length > 0) {
-  menuLinks.forEach(function (link) {
-    link.addEventListener("click", function () {
-      menu.classList.toggle("menu__links--hidden");
+  const isHidden = menu.classList.contains("menu__links--hidden");
+
+  menu.classList.toggle("menu__links--hidden");
+  menuBtn.classList.toggle("active");
+
+  if (isHidden) {
+
+    document.body.style.overflow = "hidden";
+
+    gsap.set(menuLinks, {
+      opacity: 0,
+      y: 20
     });
+
+    gsap.to(menuLinks, {
+      opacity: 1,
+      y: 0,
+      duration: 0.5,
+      stagger: 0.3,
+      delay: 0.3, 
+      ease: "power2.out"
+    });
+
+  } else {
+
+    document.body.style.overflow = "";
+
+  }
+
+});
+
+menuLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    menu.classList.add("menu__links--hidden");
+    menuBtn.classList.remove("active");
+    document.body.style.overflow = "";
   });
-}
+});
 
 //// animation flou scroll home //////
 
@@ -104,26 +131,92 @@ if (introAnat) {
   tl.from(elements[1], {
     x: -100,
     opacity: 0,
-    duration: 0.8,
+    duration: 1,
     ease: "power2.out"
   })
 
   .from(elements[2], {
     x: 100,
     opacity: 0,
-    duration: 0.8,
+    duration: 1,
     ease: "power2.out"
   }, "-=0.6")
 
   .from(elements[3], {
     y: -50,
     opacity: 0,
-    duration: 0.8,
+    duration: 1,
     ease: "power2.out"
   }, "-=0.6");
 }
 
 
+
+/////// Graphique : surface brûlée de 2012 à 2022 //////
+
+const factsGraphEl = document.querySelector('.graph__area');
+
+if (factsGraphEl) {
+  const factsCanvas = document.createElement('canvas');
+  factsGraphEl.appendChild(factsCanvas);
+
+  fetch('./api/burned_area.php')
+    .then((res) => {
+      if (!res.ok) throw new Error(`API burned_area ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
+      new Chart(factsCanvas, {
+        type: 'line',
+        data: {
+          labels: data.years.map((y) => y.year),
+          datasets: [{
+            data: data.years.map((y) => y.burned_area_km2),
+            borderColor: '#3DDC7A',
+            borderWidth: 4,
+            tension: 0,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#3DDC7A',
+            pointBorderColor: '#fafafa',
+            pointBorderWidth: 2,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (item) => `${(item.parsed.y / 1e6).toFixed(2)} million km²`,
+              },
+            },
+          },
+          layout: { padding: { top: 10, right: 10 } },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: 'rgba(255, 255, 255, 0.35)' },
+              ticks: {
+                color: '#c9c9c4',
+                font: { size: 12 },
+                maxRotation: 0,
+                autoSkip: false,
+                callback: function (value) {
+                  const year = this.getLabelForValue(value);
+                  return [2012, 2017, 2022].includes(Number(year)) ? year : '';
+                },
+              },
+            },
+            y: { display: false },   // pas d'axe vertical
+          },
+        },
+      });
+    })
+    .catch((err) => console.error('Impossible de charger la surface brûlée :', err));
+}
 
 
 
@@ -200,7 +293,10 @@ function showByDay(s) {
         data: counts,
         borderColor: '#3DDC7A',       
         borderWidth: 4,
-        tension: 0,                   
+        tension: 0.4,                       
+        cubicInterpolationMode: 'monotone',  
+        borderJoinStyle: 'round',           
+        borderCapStyle: 'round',                   
         spanGaps: false,              
         pointRadius: radius,
         pointHoverRadius: radius.map((r) => r || 4),
@@ -273,7 +369,7 @@ function showSameYears(s) {
         data: values,
         backgroundColor: colors,
         borderRadius: 3,
-        barPercentage: 0.35,   
+        barPercentage: 0.75,   
       }],
     },
     options: {
@@ -405,7 +501,7 @@ function initPicker({ years, year, month, onChange }) {
 }
 
 initPicker({
-  years: Array.from({ length: 11 }, (_, i) => 2026 - i), 
+  years: Array.from({ length: 11 }, (_, i) => 2022 - i), 
   year: 2022,
   month: 7,
   onChange: showMonth,
