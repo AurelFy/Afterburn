@@ -151,6 +151,29 @@ if (introAnat) {
 }
 
 
+const tabs = document.querySelectorAll('.reason');
+
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+
+        const isActive = tab.classList.contains('active');
+
+        tabs.forEach(el => {
+            el.classList.remove('active');
+        });
+
+        if (!isActive) {
+            tab.classList.add('active');
+
+            tab.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+    });
+});
+
 
 /////// Graphique : surface brûlée de 2012 à 2022 //////
 
@@ -210,7 +233,7 @@ if (factsGraphEl) {
                 },
               },
             },
-            y: { display: false },   // pas d'axe vertical
+            y: { display: false },  
           },
         },
       });
@@ -218,7 +241,46 @@ if (factsGraphEl) {
     .catch((err) => console.error('Impossible de charger la surface brûlée :', err));
 }
 
+// graph feux en fonctions des mois par continent //
 
+const seasonsEl = document.querySelector('.seasons');
+
+if (seasonsEl) {
+  const SEASON_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+  fetch('./api/month_country.php')
+    .then((res) => {
+      if (!res.ok) throw new Error(`API seasons ${res.status}`);
+      return res.json();
+    })
+    .then(({ continents }) => {
+      const rows = continents.map((c) => {
+        const max = Math.max(...c.months, 1);
+        const cells = c.months.map((n, i) => `
+          <span class="seasons__cell" style="--i: ${(n / max).toFixed(3)}"
+                title="${c.name} · ${SEASON_MONTHS[i]} · ${n.toLocaleString('en-US')} detections per year on average"></span>`
+        ).join('');
+        return `<div class="seasons__row" tabindex="0" role="button">
+                  <span class="seasons__name">${c.name}</span>${cells}
+                </div>`;
+      }).join('');
+
+      const letters = SEASON_MONTHS.map((m) => `<span class="seasons__month">${m[0]}</span>`).join('');
+      seasonsEl.innerHTML = `${rows}<div class="seasons__months"><span></span>${letters}</div>`;
+
+      const rowEls = [...seasonsEl.querySelectorAll('.seasons__row')];
+      const activate = (row) => rowEls.forEach((r) => r.classList.toggle('seasons__row--active', r === row));
+
+      rowEls.forEach((row) => {
+        row.addEventListener('mouseenter', () => activate(row));
+        row.addEventListener('focus', () => activate(row));
+        row.addEventListener('click', () => activate(row));
+      });
+
+      activate(rowEls[0]);   
+    })
+    .catch((err) => console.error('Impossible de charger les saisons :', err));
+}
 
 /////// Carte visualisatio.html //////
 
@@ -263,10 +325,14 @@ const peakDayEl = document.querySelector('.el__num--peak')
 // graph jour par jour avce le peak en évidence //
 
 const bydayEl = document.querySelector('.el__graph--byday');
-const bydayCanvas = document.createElement('canvas');
-bydayEl.appendChild(bydayCanvas);
 
+let bydayCanvas = null;
 let bydayChart = null;
+
+if (bydayEl) {
+    bydayCanvas = document.createElement('canvas');
+    bydayEl.appendChild(bydayCanvas);
+}
 
 function showByDay(s) {
   const counts = Array(s.days_in_month).fill(null);
@@ -343,10 +409,14 @@ function showByDay(s) {
 
 // graph comparatif entre un même mois sur plusieurs années, en fonction du mois choisit
 const sameYearsEl = document.querySelector('.el__graph--sameyears');
-const sameYearsCanvas = document.createElement('canvas');
-sameYearsEl.appendChild(sameYearsCanvas);
 
+let sameYearsCanvas = null;
 let sameYearsChart = null;
+
+if (sameYearsEl) {
+    sameYearsCanvas = document.createElement('canvas');
+    sameYearsEl.appendChild(sameYearsCanvas);
+}
 
 function showSameYears(s) {
   const labels = s.same_month_years.map((y) => y.year);
