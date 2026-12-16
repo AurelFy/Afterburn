@@ -151,6 +151,51 @@ if (introAnat) {
 }
 
 
+function initStepAnimations() {
+  const sections = gsap.utils.toArray(".lstep");
+
+  sections.forEach((section) => {
+    const fromRight = section.classList.contains("lstep2");
+    const direction = fromRight ? -1 : 1;
+
+    const targets = section.querySelectorAll(
+      ".lstep__title, .lstep__sub, .lstep__text"
+    );
+    
+    const tl = gsap
+      .timeline({ paused: true })
+      .fromTo(
+        targets,
+        { x: direction * 120, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 1.2,
+          ease: "power3.out",
+          stagger: 0.3,
+        }
+      );
+
+    const play = () => tl.timeScale(1).play();
+    const hide = () => tl.timeScale(1.5).reverse(); 
+
+    ScrollTrigger.create({
+      trigger: section,
+      start: "top 50%",
+      end: "bottom 50%",  
+      onEnter: play,
+      onEnterBack: play,
+      onLeave: hide,
+      onLeaveBack: hide,
+    });
+  });
+}
+
+initStepAnimations();
+
+
+// accordeon facts.html section 4 //
+
 const tabs = document.querySelectorAll('.reason');
 
 tabs.forEach(tab => {
@@ -174,6 +219,82 @@ tabs.forEach(tab => {
     });
 });
 
+// anim facts.html //
+
+function initFactsAnimations() {
+  const sections = gsap.utils.toArray(".facts__content");
+
+  sections.forEach((section) => {
+    const title = section.querySelector(".facts__content--title");
+    const fromRight = title?.classList.contains("facts__content--title-right");
+    const direction = fromRight ? 1 : -1;
+
+    const titleTargets = title ? title.children : [];
+    const bottomTargets = section.querySelectorAll(
+      ".facts__content--graph, .facts__content--landtype, .facts__content--reason, .facts__content--landtext, .facts__content--sub"
+    );
+
+    const tl = gsap.timeline({ paused: true });
+
+    if (titleTargets.length) {
+      tl.fromTo(
+        titleTargets,
+        { x: direction * 120, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 1.2,
+          ease: "power3.out",
+          stagger: 0.3,
+        },
+        0
+      );
+    }
+
+    if (bottomTargets.length) {
+      tl.fromTo(
+        bottomTargets,
+        { y: 80, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 1.2,
+          ease: "power3.out",
+          stagger: 0.3,
+        },
+        0.3
+      );
+    }
+
+    const play = () => tl.timeScale(1).play();
+    const hide = () => tl.timeScale(1.5).reverse();
+
+    ScrollTrigger.create({
+      trigger: section,
+      start: "top 50%",
+      end: "bottom 25%",
+      onEnter: play,
+      onEnterBack: play,
+      onLeave: hide,
+      onLeaveBack: hide,
+    });
+  });
+}
+
+initFactsAnimations();
+
+
+/////// years_stat chargé que quand on en a besoin (facts.html) //////
+
+let yearStatsPromise = null;
+
+function getYearStats() {
+  yearStatsPromise ??= fetch('./api/year_stats.php').then((res) => {
+    if (!res.ok) throw new Error(`API year_stats ${res.status}`);
+    return res.json();
+  });
+  return yearStatsPromise;
+}
 
 /////// Graphique : surface brûlée de 2012 à 2022 //////
 
@@ -183,11 +304,7 @@ if (factsGraphEl) {
   const factsCanvas = document.createElement('canvas');
   factsGraphEl.appendChild(factsCanvas);
 
-  fetch('./api/burned_area.php')
-    .then((res) => {
-      if (!res.ok) throw new Error(`API burned_area ${res.status}`);
-      return res.json();
-    })
+  getYearStats()
     .then((data) => {
       new Chart(factsCanvas, {
         type: 'line',
@@ -241,6 +358,67 @@ if (factsGraphEl) {
     .catch((err) => console.error('Impossible de charger la surface brûlée :', err));
 }
 
+
+// graph batonnet émission carbon dans le monde par année // 
+
+const carbonGraphEl = document.querySelector('.graph__carbon');
+
+if (carbonGraphEl) {
+  const carbonCanvas = document.createElement('canvas');
+  carbonGraphEl.appendChild(carbonCanvas);
+
+  getYearStats()
+    .then((data) => {
+      new Chart(carbonCanvas, {
+        type: 'bar',
+        data: {
+          labels: data.years.map((y) => y.year),
+          datasets: [{
+            data: data.years.map((y) => y.carbon_mt),
+            backgroundColor: 'rgba(61, 220, 122, 0.75)',
+            hoverBackgroundColor: 'rgba(61, 220, 122, 1)',
+            borderRadius: 3,
+            barPercentage: 1,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (item) => `${Math.round(item.parsed.y).toLocaleString('en-US')} Mt of carbon`,
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: 'rgba(255, 255, 255, 0.35)' },
+              ticks: {
+                color: '#c9c9c4',
+                font: { size: 12 },
+                maxRotation: 0,
+                autoSkip: false,
+                callback: function (value) {
+                  const year = this.getLabelForValue(value);
+                  return [2012, 2017, 2022].includes(Number(year)) ? year : '';
+                },
+              },
+            },
+            y: {
+              beginAtZero: true,   
+              display: false,
+            },
+          },
+        },
+      });
+    })
+    .catch((err) => console.error('Impossible de charger le carbone émis :', err));
+}
+
 // graph feux en fonctions des mois par continent //
 
 const seasonsEl = document.querySelector('.seasons');
@@ -284,7 +462,10 @@ if (seasonsEl) {
 
 /////// Carte visualisatio.html //////
 
-const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const mapContainer = document.querySelector('#map'); 
+
+if (mapContainer) {
+  const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
 const map = L.map('map', {
   preferCanvas: true,
@@ -576,3 +757,4 @@ initPicker({
   month: 7,
   onChange: showMonth,
 });
+}

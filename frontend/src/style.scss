@@ -31,7 +31,9 @@ button {
   cursor: pointer;
 }
 
-
+.bold {
+  font-weight: 800;
+}
 
 header {
   position: fixed;
@@ -542,10 +544,12 @@ header {
     }
 
     &--accent {
-      font-size: 32px;
+      font-size: 18px;
       font-weight: 600;
-      font-style: italic;
-      line-height: 95%;
+      //font-style: italic;
+      line-height: 100%;
+      letter-spacing: 3%;
+      font-family: 'aabak', serif;
     }
   }
 }
@@ -847,6 +851,7 @@ header {
 
 .body__facts {
   background-color: #0F100E;
+  overflow-x: hidden;
 }
 
 
@@ -890,6 +895,7 @@ header {
 
 .facts__content {
   padding: 64px clamp(1rem, -0.459rem + 6.486vi, 2.5rem);
+  overflow-x: hidden;
 
   &--title {
     display: flex;
@@ -1068,6 +1074,7 @@ header {
     
       &__content {
         display: none;
+        max-width: 600px;
       }
     }
     
@@ -1541,6 +1548,10 @@ header {
       margin-top: 24px;
     }
   }
+
+  .reason.active {
+    scroll-margin-top: 200px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1768,7 +1779,7 @@ header {
       grid-column: 5/13;
 
       &--accent {
-        font-size: 32px;
+        font-size: 22px;
       }
 
       &--sec {
