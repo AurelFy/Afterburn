@@ -4,5 +4,5 @@ config.php
 config.production.php
 data/
 scripts/
-deploy/
+.htaccess
 .DS_Store

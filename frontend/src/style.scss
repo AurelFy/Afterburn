@@ -1,7 +1,7 @@
 @import url(functions.scss);
 
 html {
-  background: #010101;   
+  background: #010101;
 }
 
 * {
@@ -15,7 +15,7 @@ body {
 }
 
 body__home {
-  background: none;              
+  background: none;
 }
 
 a {
@@ -142,7 +142,7 @@ header {
     &--el {
       opacity: 0;
       font-family: 'aabak', sans-serif;
-      font-size: 64px;
+      font-size: 56px;
       letter-spacing: 0.02em;
       transition: color 0.3s ease-out;
 
@@ -181,7 +181,7 @@ header {
 
 
 
-/* MOBILE */ 
+/* MOBILE */
 
 .stage {
   position: relative;
@@ -190,7 +190,7 @@ header {
     position: sticky;
     top: 0;
     height: 100vh;
-    overflow: hidden; 
+    overflow: hidden;
     z-index: -1;
 
     &::before {
@@ -205,7 +205,7 @@ header {
     }
   }
 
-  &__bg + .hero {
+  &__bg+.hero {
     margin-top: -100vh;
   }
 }
@@ -269,6 +269,7 @@ header {
       left: 10%;
       top: 20%;
     }
+
     &--2 {
       background:
         linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
@@ -276,6 +277,7 @@ header {
       right: 5%;
       top: 50%;
     }
+
     &--3 {
       background:
         linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
@@ -295,9 +297,10 @@ header {
   flex-direction: column;
   justify-content: center;
   gap: clamp(3.5rem, 1.932rem + 6.434vi, 5rem);
-  background: transparent;           
+  background: transparent;
 
-  &__text--1, &__text--2 {
+  &__text--1,
+  &__text--2 {
     font-family: "aabak", serif;
     font-size: clamp(1.75rem, 0.443rem + 5.362vi, 3rem);
     font-style: italic;
@@ -343,7 +346,7 @@ header {
 
     &--1,
     &--3 {
-      margin-right:clamp(2rem, -11.592rem + 55.764vi, 15rem);
+      margin-right: clamp(2rem, -11.592rem + 55.764vi, 15rem);
     }
 
     &--2 {
@@ -397,7 +400,7 @@ header {
       text-decoration: none;
       border-radius: 10px;
       transition: all 0.5s ease-out;
-  
+
       &:hover,
       &:focus {
         background: transparent;
@@ -413,7 +416,8 @@ header {
 ///////// STEPS ////////////
 
 .body__steps {
-  background-color: #12261c; /* couleur de la 1re section */
+  background-color: #12261c;
+  /* couleur de la 1re section */
 }
 
 .step {
@@ -638,16 +642,16 @@ header {
         --accent: #3DDC7A;
         --accent-soft: rgba(111, 220, 125, 0.28);
         --label: #c9c9c4;
-        --thumb: 20px;  
-        --track: 10px;  
+        --thumb: 20px;
+        --track: 10px;
         --p: 0;
         position: relative;
-  
+
         .control {
           position: relative;
           height: var(--thumb);
         }
-  
+
         .ticks {
           position: absolute;
           top: 50%;
@@ -661,14 +665,14 @@ header {
           background: var(--accent-soft);
           border-radius: 999px;
           pointer-events: none;
-  
+
           span {
             width: 1px;
             height: 100%;
             background: rgba(255, 255, 255, 0.35);
           }
         }
-  
+
         .range {
           position: relative;
           z-index: 1;
@@ -679,12 +683,12 @@ header {
           margin: 0;
           background: transparent;
           cursor: pointer;
-  
+
           &::-webkit-slider-runnable-track {
             height: var(--track);
             background: transparent;
           }
-  
+
           &::-webkit-slider-thumb {
             -webkit-appearance: none;
             width: var(--thumb);
@@ -695,7 +699,7 @@ header {
             border-radius: 50%;
           }
         }
-  
+
         .value {
           position: absolute;
           top: calc(100%);
@@ -709,7 +713,7 @@ header {
         }
       }
     }
-    
+
   }
 }
 
@@ -795,22 +799,22 @@ header {
 
         &--country {
           display: grid;
-          grid-template-columns: max-content 1fr;  
+          grid-template-columns: max-content 1fr;
           align-items: center;
-          gap: 16px;    
-          height: auto; 
-          
+          gap: 16px;
+          height: auto;
+
           & .el__country-name {
             font-size: 16px;
             font-weight: 600;
             line-height: 1.1;
             color: #fafafa;
           }
-          
+
           & .el__country-bar {
             display: block;
             height: 16px;
-            width: var(--w);                         
+            width: var(--w);
             background: rgba(111, 220, 125, 0.75);
           }
         }
@@ -870,6 +874,11 @@ header {
     font-family: 'aabak', sans-serif;
     font-size: 64px;
     line-height: 100%;
+
+    & div,
+    & span {
+      font-family: inherit;
+    }
 
     & span {
       display: block;
@@ -964,17 +973,17 @@ header {
           background-color: #E3B23C;
         }
 
-        &:nth-child(2){
+        &:nth-child(2) {
           width: 37.53%;
           background-color: #3FB8AF;
         }
 
-        &:nth-child(3){
+        &:nth-child(3) {
           width: 8.20%;
           background-color: #E8743B;
         }
 
-        &:nth-child(4){
+        &:nth-child(4) {
           width: 7.36%;
           background-color: #3DDC7A;
         }
@@ -1021,6 +1030,7 @@ header {
       }
     }
   }
+
   &--landtext {
     margin-bottom: 40px;
   }
@@ -1065,19 +1075,19 @@ header {
             transform: translate(-50%, -50%);
             transition: transform 0.3s ease;
           }
-    
+
           span:last-child {
             transform: translate(-50%, -50%) rotate(90deg);
           }
         }
       }
-    
+
       &__content {
         display: none;
         max-width: 600px;
       }
     }
-    
+
     .reason.active .reason__content {
       display: flex;
       flex-direction: column;
@@ -1090,6 +1100,93 @@ header {
 
       .reason__title--logo span:last-child {
         transform: translate(-50%, -50%) rotate(0deg);
+      }
+    }
+  }
+
+  &--tab {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    .tab__nav {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      justify-content: start;
+      align-items: center;
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+
+      &--el {
+        flex-shrink: 0;
+
+        .tab__btn {
+          background-color: transparent;
+          border: 2px solid rgba(250, 250, 250, 0.75);
+          border-radius: 5px;
+          padding: 8px 16px;
+          display: flex;
+          flex-direction: column;
+          align-items: start;
+          justify-content: center;
+          gap: 8px;
+          color: #FAFAFA;
+
+          &--small {
+            font-size: 12px;
+            opacity: 0.75;
+          }
+
+          &--big {
+            text-transform: uppercase;
+            font-style: italic;
+            font-weight: 800;
+            font-size: 20px;
+            color: #3DDC7A;
+          }
+
+          &:hover,
+          &:focus,
+          &--active {
+            background: rgba(111, 220, 125, 0.15);
+            border-color: #3DDC7A;
+          }
+        }
+      }
+    }
+
+    .tab__content {
+      border: 2px solid #3DDC7A;
+      border-radius: 10px;
+      padding: 32px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: start;
+      gap: 16px;
+
+      &--sub {
+        font-size: 12px;
+        opacity: 0.75;
+      }
+
+      &--title {
+        font-size: 20px;
+        text-transform: uppercase;
+        font-style: italic;
+        font-weight: 800;
+        color: #3DDC7A;
+      }
+
+      &--txt {
+        opacity: 0.9;
+      }
+
+      &--hidden {
+        display: none;
       }
     }
   }
@@ -1112,13 +1209,13 @@ header {
   }
 
   &__row {
-    --c: 250 250 250;  
-    --max: 0.5;         
+    --c: 250 250 250;
+    --max: 0.5;
     cursor: pointer;
     outline: none;
 
     &--active {
-      --c: 111 220 125; 
+      --c: 111 220 125;
       --max: 0.9;
 
       .seasons__name {
@@ -1141,7 +1238,7 @@ header {
   }
 
   &__cell {
-    --i: 0;           
+    --i: 0;
     display: block;
     height: 32px;
     border-radius: 6px;
@@ -1225,15 +1322,15 @@ header {
   }
 
   .title {
-  
+
     &__big {
       font-size: clamp(2.5rem, 0.8974rem + 5.1282vw, 5rem);
-  
+
       & span {
         font-size: clamp(2.5rem, 0.8974rem + 5.1282vw, 5rem);
       }
     }
-  
+
     &__text {
       font-size: clamp(0.875rem, 0.7949rem + 0.2564vw, 1rem);
     }
@@ -1249,56 +1346,56 @@ header {
 
 
   .num {
-  
+
     &__data {
-  
+
       &--el {
-  
+
         & .el__title {
           font-size: clamp(0.875rem, 0.6346rem + 0.7692vw, 1.25rem);
         }
-  
+
         & .el__num {
           font-size: clamp(1.5rem, 0.5385rem + 3.0769vw, 3rem);
         }
-  
+
         & .el__graph {
           width: 100%;
           aspect-ratio: 16/9;
         }
       }
     }
-  
+
     &__graph {
-  
+
       &--el {
-  
+
         & .el__title {
           font-size: clamp(0.875rem, 0.6346rem + 0.7692vw, 1.25rem);
         }
-  
+
         & .el__sub {
           font-size: clamp(0.75rem, 0.6699rem + 0.2564vw, 0.875rem);
         }
       }
     }
-  
+
     &__txt {
       display: flex;
       flex-direction: column;
       gap: 32px;
       margin-top: 32px;
-  
+
       &--el {
         background-color: rgba(111, 220, 125, 0.28);
         border: 2px solid #3DDC7A;
         border-radius: 10px;
         padding: 16px;
-  
+
         & h3 {
           font-size: clamp(1rem, 0.8397rem + 0.5128vw, 1.25rem);
         }
-  
+
         & p {
           font-size: clamp(0.875rem, 0.7949rem + 0.2564vw, 1rem);
         }
@@ -1307,7 +1404,7 @@ header {
   }
 }
 
-/* TABLETTE */ 
+/* TABLETTE */
 
 @media (min-width: 764px) {
 
@@ -1333,7 +1430,9 @@ header {
 
     &--el {
       font-size: 20px;
-      opacity: 1;
+      opacity: 0.85;
+      font-weight: 600;
+      letter-spacing: 3%;
     }
   }
 
@@ -1406,7 +1505,8 @@ header {
 
       &--img {
         left: calc(50% - 16px);
-        width: clamp(30.313rem, -5.5rem + 75vi, 42.5rem); /* 485px jusqu'à 680px*/
+        width: clamp(30.313rem, -5.5rem + 75vi, 42.5rem);
+        /* 485px jusqu'à 680px*/
       }
 
       &--img3 {
@@ -1552,6 +1652,47 @@ header {
   .reason.active {
     scroll-margin-top: 200px;
   }
+
+  .facts__content--tab {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    .tab__nav {
+      width: 100%;
+      overflow: hidden;
+
+      &--el {
+        flex: 1 0 auto;
+
+        .tab__btn {
+          border-radius: 10px;
+          width: 100%;
+
+          &--small {
+            font-size: 14px;
+          }
+
+          &--big {
+            font-size: 24px;
+          }
+        }
+      }
+    }
+
+    .tab__content {
+      padding: 16px 32px;
+      gap: 24px;
+
+      &--sub {
+        font-size: 14px;
+      }
+
+      &--title {
+        font-size: 24px;
+      }
+    }
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1616,7 +1757,8 @@ header {
     }
   }
 
-  .facts__content, .facts__intro {
+  .facts__content,
+  .facts__intro {
     padding: 80px;
   }
 
@@ -1646,6 +1788,51 @@ header {
       height: 300px;
     }
   }
+
+  .facts__content--tab {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    .tab__nav {
+      width: 100%;
+      overflow: hidden;
+
+      &--el {
+        flex: 1 0 auto;
+
+        .tab__btn {
+          border-radius: 10px;
+          width: 100%;
+
+          &--small {
+            font-size: 16px;
+          }
+
+          &--big {
+            font-size: 32px;
+          }
+        }
+      }
+    }
+
+    .tab__content {
+      padding: 16px 32px;
+      gap: 24px;
+
+      &--txt {
+        max-width: 700px;
+      }
+
+      &--sub {
+        font-size: 16px;
+      }
+
+      &--title {
+        font-size: 32px;
+      }
+    }
+  }
 }
 
 
@@ -1656,7 +1843,7 @@ header {
   .hero {
     padding: 80px;
 
-     &__img {
+    &__img {
       width: 20%;
 
       &--1 {
@@ -1675,7 +1862,7 @@ header {
         left: 10%;
         bottom: 10%;
       }
-     }
+    }
   }
 
   .intro {
@@ -1757,7 +1944,7 @@ header {
     gap: 16px;
     grid-auto-rows: max-content;
     align-content: center;
-    padding:80px;
+    padding: 80px;
 
     &__num {
       height: calc(100% - 160px);
@@ -1795,7 +1982,7 @@ header {
     }
 
     &__text {
-      grid-column: 3/10  ;
+      grid-column: 3/10;
 
       &--sec {
         grid-column: 4/11;
@@ -1842,22 +2029,8 @@ header {
     }
   }
 
-  .facts__content, .facts__intro {
+  .facts__content,
+  .facts__intro {
     padding: 80px 160px;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

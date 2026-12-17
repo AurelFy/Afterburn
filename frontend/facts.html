@@ -1,215 +1,298 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AFTERBURN - The Facts</title>
-    <link rel="stylesheet" href="src/style.scss">
-    <link rel="stylesheet" href="https://use.typekit.net/hxm1ceu.css">
-  </head>
-  <body class="body__facts">
 
-    <header>
-      <nav class="menu">
-          <a class="menu__logo menu__logo--green" href="index.html"></a>
-          <ul class="menu__links menu__links--hidden">
-              <li><a class="menu__links--el menu__links--el-green" href="steps.html">The Anatomy</a></li>
-              <li><a class="menu__links--el menu__links--el-green" href="visualisation.html">The Visualisation</a></li>
-              <li><a class="menu__links--el menu__links--el-green menu__links--el-active active__green" href="facts.html">The Facts</a></li>
-          </ul> 
-          <button class="menu__burger">
-                <span></span>
-                <span></span>
-                <span></span>
-          </button>
-      </nav>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFTERBURN - The Facts</title>
+  <link rel="stylesheet" href="src/style.scss">
+  <link rel="stylesheet" href="https://use.typekit.net/hxm1ceu.css">
+</head>
 
-    <main>
+<body class="body__facts">
 
-      <section class="facts__intro">
-        <h1 class="facts__intro--title"><span class="green">Fire,</span> By the Numbers</h1>
-        <p class="facts__intro--text">The map shows where a fire burned, and when. This page steps back. Six questions about wildfires at the scale of the planet, answered with satellite records and the best studies available: when the world burns, who starts the fires, what they burn, and what they release.</p>
-      </section>
+  <header>
+    <nav class="menu">
+      <a class="menu__logo menu__logo--green" href="index.html"></a>
+      <ul class="menu__links menu__links--hidden">
+        <li><a class="menu__links--el menu__links--el-green" href="steps.html">The Anatomy</a></li>
+        <li><a class="menu__links--el menu__links--el-green" href="visualisation.html">The Visualisation</a></li>
+        <li><a class="menu__links--el menu__links--el-green menu__links--el-active active__green" href="facts.html">The
+            Facts</a></li>
+      </ul>
+      <button class="menu__burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
 
-      <div class="sep"></div>
+  <main>
 
-      <section class="facts__content">
-        <div class="facts__content--title">
-          <span>01</span>
-          <h2>is it getting worse ?</h2>
-          <p>Measuring fire, year after year: the area that&nbsp;burns.</p>
+    <section class="facts__intro">
+      <h1 class="facts__intro--title"><span class="green">Fire,</span> By the Numbers</h1>
+      <p class="facts__intro--text">The map shows where a fire burned, and when. This page steps back. Six questions
+        about wildfires at the scale of the planet, answered with satellite records and the best studies available: when
+        the world burns, who starts the fires, what they burn, and what they release.</p>
+    </section>
+
+    <div class="sep"></div>
+
+    <section class="facts__content">
+      <div class="facts__content--title">
+        <span>01</span>
+        <h2>is it getting worse ?</h2>
+        <p>Measuring fire, year after year: the area that&nbsp;burns.</p>
+      </div>
+      <div class="facts__content--graph graph__area"></div>
+      <div class="facts__content--sub">
+        <p>— Hover the chart to read a year.</p>
+        <p>— Global Fire Emissions Database 5 (GFED5)</p>
+      </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <section class="facts__content">
+      <div class="facts__content--title facts__content--title-right">
+        <span>02</span>
+        <h2>when does it burns ?</h2>
+        <p>Every region has its own fire season, and they follow one another around the globe.</p>
+      </div>
+      <div class="facts__content--graph seasons"></div>
+      <div class="facts__content--sub">
+        <p>— Hover or click a region to follow its season.</p>
+        <p>— NASA MODIS MCD64A1</p>
+      </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <section class="facts__content">
+      <div class="facts__content--title">
+        <span>03</span>
+        <h2>what actually burns ?</h2>
+        <p>Most of the burned area is not forest.</p>
+      </div>
+      <div class="facts__content--landtype">
+        <p class="landtype__text">Here, you will find the distribution of burned area by land cover type</p>
+        <div class="landtype__graph">
+          <span class="landtype__graph--el"></span>
+          <span class="landtype__graph--el"></span>
+          <span class="landtype__graph--el"></span>
+          <span class="landtype__graph--el"></span>
         </div>
-        <div class="facts__content--graph graph__area"></div>
-        <div class="facts__content--sub">
-          <p>— Hover the chart to read a year.</p>
-          <p>— Global Fire Emissions Database 5 (GFED5)</p>
+        <div class="landtype__leg">
+          <span class="landtype__leg--el"><span></span>Savannas</span>
+          <span class="landtype__leg--el"><span></span>Shrublands&nbsp;/&nbsp;Grasslands</span>
+          <span class="landtype__leg--el"><span></span>Croplands</span>
+          <span class="landtype__leg--el"><span></span>Forests</span>
         </div>
-      </section>
+      </div>
+      <p class="facts__content--landtext">In 2022, the total land area was approximately 330.4 million hectares.
+        Savannas represented the largest share, covering 46.91% of the total area. Shrublands and grasslands came
+        second, accounting for 37.53%. Croplands represented 8.20%, while forests covered only 7.36% of the total area.
+      </p>
+      <div class="facts__content--sub">
+        <p>— Global Wildfire Information System (2026)</p>
+      </div>
+    </section>
 
-      <div class="sep"></div>
+    <div class="sep"></div>
 
-      <section class="facts__content">
-        <div class="facts__content--title facts__content--title-right">
-          <span>02</span>
-          <h2>when does it burns ?</h2>
-          <p>Every region has its own fire season, and they follow one another around the globe.</p>
-        </div>
-        <div class="facts__content--graph seasons"></div>
-        <div class="facts__content--sub">
-          <p>— Hover or click a region to follow its season.</p>
-          <p>— NASA MODIS MCD64A1</p>
-        </div>
-      </section>
+    <section class="facts__content">
+      <div class="facts__content--title facts__content--title-right">
+        <span>04</span>
+        <h2>what starts fires ?</h2>
+        <p>The numbers says it all. Humans are the main causes.</p>
+      </div>
+      <div class="facts__content--reason">
 
-      <div class="sep"></div>
-
-      <section class="facts__content">
-        <div class="facts__content--title">
-          <span>03</span>
-          <h2>what actually burns ?</h2>
-          <p>Most of the burned area is not forest.</p>
-        </div>
-        <div class="facts__content--landtype">
-          <p class="landtype__text">Here, you will find the distribution of burned area by land cover type</p>
-          <div class="landtype__graph">
-            <span class="landtype__graph--el"></span>
-            <span class="landtype__graph--el"></span>
-            <span class="landtype__graph--el"></span>
-            <span class="landtype__graph--el"></span>
-          </div>
-          <div class="landtype__leg">
-            <span class="landtype__leg--el"><span></span>Savannas</span>
-            <span class="landtype__leg--el"><span></span>Shrublands&nbsp;/&nbsp;Grasslands</span>
-            <span class="landtype__leg--el"><span></span>Croplands</span>
-            <span class="landtype__leg--el"><span></span>Forests</span>
-          </div>
-        </div>
-        <p class="facts__content--landtext">In 2022, the total land area was approximately 330.4 million hectares. Savannas represented the largest share, covering 46.91% of the total area. Shrublands and grasslands came second, accounting for 37.53%. Croplands represented 8.20%, while forests covered only 7.36% of the total area.</p>
-        <div class="facts__content--sub">
-          <p>— Global Wildfire Information System (2026)</p>
-        </div>
-      </section>
-
-      <div class="sep"></div>
-
-      <section class="facts__content">
-        <div class="facts__content--title facts__content--title-right">
-          <span>04</span>
-          <h2>what starts fires ?</h2>
-          <p>The numbers says it all. Humans are the main causes.</p>
-        </div>
-        <div class="facts__content--reason">
-
-          <div class="reason active">
-              <div class="reason__title">
-                <h3 class="reason__title--txt">worldwide</h3>
-                <div class="reason__title--logo">
-                  <span></span>
-                  <span></span>
-                </div>
-              </div>
-              <div class="reason__content">
-                  <p class="reason__content--txt">
-                    There is no centralized global database recording the exact cause of every wildfire detected by satellite. However, international reports, including those published by **UNEP** and the **FAO**, highlight clear regional differences in the origins of wildfires.
-                  </p>
-                  <p class="reason__content--txt">
-                    In temperate and Mediterranean regions, human activity is responsible for approximately **85% to 95% of fire ignitions**, making it the leading cause of wildfires in these areas.
-                  </p>
-                  <p class="reason__content--txt">In tropical regions, particularly in sub-Saharan Africa and South America, agricultural burning and deforestation are the main drivers of fire ignitions. By contrast, in boreal regions such as Canada and Siberia, natural causes play a much greater role. Lightning accounts for a larger proportion of wildfires in these areas, partly due to the remoteness and isolation of these territories.
-                  </p>
-                  <p class="reason__content--txt">Overall, although the causes of wildfires vary across ecosystems, human activities remain one of the main drivers of fire ignitions worldwide.
-                  </p>
-              </div>
-          </div>
-      
-          <div class="reason">
-              <div class="reason__title">
-                <h3 class="reason__title--txt">europe</h3>
-                <div class="reason__title--logo">
-                  <span></span>
-                  <span></span>
-                </div>
-              </div>
-              <div class="reason__content">
-                <p class="reason__content--txt">
-                  According to the 2022 annual report published by the **European Forest Fire Information System (EFFIS)**, human activities accounted for **96% of recorded wildfire ignitions across the European Union**. These included negligence, escaped agricultural and pastoral burning, accidents, and deliberate acts of arson.
-                </p>
-                <p class="reason__content--txt">
-                  Natural causes represented only **4% of fire ignitions**, with lightning being the main natural source.
-                </p>
-                <p class="reason__content--txt">
-                  However, the causes of fires are not the only factor to consider. In 2022, extreme heatwaves and severe droughts, intensified by climate change, significantly contributed to the rapid spread of flames and made wildfire conditions particularly dangerous across Europe.
-                </p>
-                <p class="reason__content--txt">
-                  These figures highlight the dominant role of human activity in starting wildfires, while also showing how climate change can amplify their consequences.
-                </p>
+        <div class="reason active">
+          <div class="reason__title">
+            <h3 class="reason__title--txt">worldwide</h3>
+            <div class="reason__title--logo">
+              <span></span>
+              <span></span>
             </div>
           </div>
-      
-          <div class="reason">
-              <div class="reason__title">
-                <h3 class="reason__title--txt">usa</h3>
-                <div class="reason__title--logo">
-                  <span></span>
-                  <span></span>
-                </div>
-              </div>
-              <div class="reason__content">
-                <p class="reason__content--txt">
-                  In the United States, 89.2% of wildfires in 2022 were caused by human activity, while lightning accounted for the remaining 10.8% of fire ignitions.
-                </p>
-                <p class="reason__content--txt">
-                  However, the distribution changes when looking at the total area burned. Lightning was responsible for 55.5% of the burned area, compared to 44.5% for human-caused fires.
-                </p>
-                <p class="reason__content--txt">
-                  This represents approximately 1.70 million hectares burned by lightning, against 1.36 million hectares caused by human activity.
-                </p>
-                <p class="reason__content--txt">
-                  This difference is largely explained by massive wildfires in Alaska, where remote boreal forests accounted for nearly three-quarters of the area burned by lightning in 2022.
-                </p>
-              </div>
+          <div class="reason__content">
+            <p class="reason__content--txt">
+              There is no centralized global database recording the exact cause of every wildfire detected by satellite.
+              However, international reports, including those published by **UNEP** and the **FAO**, highlight clear
+              regional differences in the origins of wildfires.
+            </p>
+            <p class="reason__content--txt">
+              In temperate and Mediterranean regions, human activity is responsible for approximately **85% to 95% of
+              fire ignitions**, making it the leading cause of wildfires in these areas.
+            </p>
+            <p class="reason__content--txt">In tropical regions, particularly in sub-Saharan Africa and South America,
+              agricultural burning and deforestation are the main drivers of fire ignitions. By contrast, in boreal
+              regions such as Canada and Siberia, natural causes play a much greater role. Lightning accounts for a
+              larger proportion of wildfires in these areas, partly due to the remoteness and isolation of these
+              territories.
+            </p>
+            <p class="reason__content--txt">Overall, although the causes of wildfires vary across ecosystems, human
+              activities remain one of the main drivers of fire ignitions worldwide.
+            </p>
           </div>
-      
+        </div>
+
+        <div class="reason">
+          <div class="reason__title">
+            <h3 class="reason__title--txt">europe</h3>
+            <div class="reason__title--logo">
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div class="reason__content">
+            <p class="reason__content--txt">
+              According to the 2022 annual report published by the **European Forest Fire Information System (EFFIS)**,
+              human activities accounted for **96% of recorded wildfire ignitions across the European Union**. These
+              included negligence, escaped agricultural and pastoral burning, accidents, and deliberate acts of arson.
+            </p>
+            <p class="reason__content--txt">
+              Natural causes represented only **4% of fire ignitions**, with lightning being the main natural source.
+            </p>
+            <p class="reason__content--txt">
+              However, the causes of fires are not the only factor to consider. In 2022, extreme heatwaves and severe
+              droughts, intensified by climate change, significantly contributed to the rapid spread of flames and made
+              wildfire conditions particularly dangerous across Europe.
+            </p>
+            <p class="reason__content--txt">
+              These figures highlight the dominant role of human activity in starting wildfires, while also showing how
+              climate change can amplify their consequences.
+            </p>
+          </div>
+        </div>
+
+        <div class="reason">
+          <div class="reason__title">
+            <h3 class="reason__title--txt">usa</h3>
+            <div class="reason__title--logo">
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <div class="reason__content">
+            <p class="reason__content--txt">
+              In the United States, 89.2% of wildfires in 2022 were caused by human activity, while lightning accounted
+              for the remaining 10.8% of fire ignitions.
+            </p>
+            <p class="reason__content--txt">
+              However, the distribution changes when looking at the total area burned. Lightning was responsible for
+              55.5% of the burned area, compared to 44.5% for human-caused fires.
+            </p>
+            <p class="reason__content--txt">
+              This represents approximately 1.70 million hectares burned by lightning, against 1.36 million hectares
+              caused by human activity.
+            </p>
+            <p class="reason__content--txt">
+              This difference is largely explained by massive wildfires in Alaska, where remote boreal forests accounted
+              for nearly three-quarters of the area burned by lightning in 2022.
+            </p>
+          </div>
+        </div>
+
       </div>
-        <div class="facts__content--sub">
-          <p>— Click on the frame to see the details for each region</p>
-        </div>
-      </section>
-
-      <div class="sep"></div>
-
-      <section class="facts__content">
-        <div class="facts__content--title">
-          <span>05</span>
-          <h2>what do fire release ?</h2>
-          <p>Wildfires release billions of tonnes of CO₂ in a year.</p>
-        </div>
-        <div class="facts__content--graph graph__carbon"></div>
-        <div class="facts__content--sub">
-          <p>— Hover each bar to see the details</p>
-          <p>— Global Fire Emissions Database 5 (GFED5)</p>
-        </div>
-      </section>
-
-      <div class="sep"></div>
-
-      <section class="facts__content">
-        <div class="facts__content--title facts__content--title-right">
-          <span>06</span>
-          <h2>moments that stood out</h2>
-          <p>Four moments, from a single fire to a whole season, that show how far wildfires can go.</p>
-        </div>
-      </section>
-    </main>
-    
-    <footer class="footer">
-      <img src="./src/assets/images/logo_afterburn_green.svg" alt="logo afterburn" class="footer__logo">
-      <div class="footer__links">
-        <a href="credits.html" class="footer__links--el">Credits</a>
-        <span>©2026 — Aurélien Feye</span>
+      <div class="facts__content--sub">
+        <p>— Click on the frame to see the details for each region</p>
       </div>
-    </footer>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    </section>
+
+    <div class="sep"></div>
+
+    <section class="facts__content">
+      <div class="facts__content--title">
+        <span>05</span>
+        <h2>what do fire release ?</h2>
+        <p>Wildfires release billions of tonnes of CO₂ in a year.</p>
+      </div>
+      <div class="facts__content--graph graph__carbon"></div>
+      <div class="facts__content--sub">
+        <p>— Hover each bar to see the details</p>
+        <p>— Global Fire Emissions Database 5 (GFED5)</p>
+      </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <section class="facts__content">
+      <div class="facts__content--title facts__content--title-right">
+        <span>06</span>
+        <h2>moments that stood out</h2>
+        <p>Four moments, from a single fire to a whole season, that show how far wildfires can go.</p>
+      </div>
+      <div class="facts__content--tab">
+        <ul class="tab__nav">
+          <li class="tab__nav--el"><button data-tab="tab01" class="tab__btn tab__btn--active"><span
+                class="tab__btn--small">November 2018</span><span class="tab__btn--big">camp fire</span></button></li>
+          <li class="tab__nav--el"><button data-tab="tab02" class="tab__btn"><span
+                class="tab__btn--small">2023</span><span class="tab__btn--big">canada</span></button></li>
+          <li class="tab__nav--el"><button data-tab="tab03" class="tab__btn"><span class="tab__btn--small">August
+                2025</span><span class="tab__btn--big">jarilla</span></button></li>
+          <li class="tab__nav--el"><button data-tab="tab04" class="tab__btn"><span
+                class="tab__btn--small">2025</span><span class="tab__btn--big">europe</span></button></li>
+        </ul>
+
+        <div id="tab01" class="tab__content">
+          <span class="tab__content--sub">Butte County, California, USA, November 2018</span>
+          <span class="tab__content--title">90min : 4,000 hectares</span>
+          <p class="tab__content--txt">In just 90 minutes on the afternoon of 8 November 2018, California’s Camp Fire
+            grew by about 4,000 hectares (10,000 acres). It had been ignited that morning by a power line in the hills
+            of Butte County, and it reached the town of Paradise within about two hours. By the time it was contained,
+            17 days later, it had burned 62,000 hectares, destroyed nearly 19,000 structures and killed 85 people,
+            making it the deadliest and most destructive wildfire in the history&nbsp;of&nbsp;California.</p>
+        </div>
+
+        <div id="tab02" class="tab__content tab__content--hidden">
+          <span class="tab__content--sub">Canada, 2023</span>
+          <span class="tab__content--title">17,6 million hectares burned</span>
+          <p class="tab__content--txt">In 2023, Canada experienced its worst wildfire season ever recorded. More than
+            17.3 million hectares of land were burned across the country, an area larger than many European countries.
+            Thousands of fires spread across several provinces and territories, forcing tens of thousands of people to
+            evacuate their homes. The fires also produced enormous clouds of smoke that travelled across North America,
+            reaching major cities such as New York and affecting millions of people. The 2023 wildfire season became a
+            historic environmental disaster&nbsp;for&nbsp;Canada.</p>
+        </div>
+
+        <div id="tab03" class="tab__content tab__content--hidden">
+          <span class="tab__content--sub">Jarilla, Cáceres, Extremadura, Spain, August 2025</span>
+          <span class="tab__content--title">17,367 hectares burned</span>
+          <p class="tab__content--txt">On 12 August 2025, a massive wildfire broke out near Jarilla, in the province of
+            Cáceres, Extremadura, Spain. The fire was caused by a lightning strike and spread rapidly through the
+            surrounding forests and mountainous areas. Over the following days, it affected 18 municipalities and burned
+            approximately 17,367 hectares of land. Thousands of residents were affected by evacuations and emergency
+            measures. After nearly two weeks of firefighting, the blaze was finally brought under control on 24 August.
+            It became the largest wildfire ever recorded in the history&nbsp;of&nbsp;Extremadura.</p>
+        </div>
+
+        <div id="tab04" class="tab__content tab__content--hidden">
+          <span class="tab__content--sub">European Union, 2025</span>
+          <span class="tab__content--title">1 million+ hectares burned</span>
+          <p class="tab__content--txt">In 2025, Europe experienced its worst wildfire season on record. Across the
+            European Union, more than 1 million hectares of land were burned, almost twice the historical average.
+            Extreme heatwaves and prolonged dry conditions created ideal conditions for fires to spread rapidly,
+            particularly in Spain and Portugal. During August, several massive wildfires broke out almost
+            simultaneously, destroying forests, threatening villages and forcing thousands of people to evacuate. The
+            fires also caused serious environmental damage and released enormous amounts of carbon dioxide into the
+            atmosphere. It became the most destructive wildfire season ever recorded in the European Union since
+            monitoring began&nbsp;in&nbsp;2006.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="./src/assets/images/logo_afterburn_green.svg" alt="logo afterburn" class="footer__logo">
+    <div class="footer__links">
+      <a href="credits.html" class="footer__links--el">Credits</a>
+      <span>©2026 — Aurélien Feye</span>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>

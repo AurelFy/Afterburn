@@ -1,7 +1,8 @@
-"use strict"; 
+"use strict";
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import L from 'leaflet';
@@ -66,7 +67,7 @@ menuBtn.addEventListener("click", () => {
       y: 0,
       duration: 0.5,
       stagger: 0.3,
-      delay: 0.3, 
+      delay: 0.3,
       ease: "power2.out"
     });
 
@@ -118,7 +119,52 @@ steps.forEach((step, i) => {
   tl.to(container, { backgroundColor: step.dataset.bg, duration: 1 });
 });
 
+////// animations index.html /////
 
+const heroItems = document.querySelectorAll('.hero > *');
+
+if (heroItems) {
+  gsap.from(heroItems, {
+    y: 100,
+    opacity: 0,
+    duration: 0.8,
+    ease: "ease-in-out",
+    stagger: 0.1,
+  });
+}
+
+const introText = document.querySelectorAll('.intro > p'); 
+
+if (introText) {
+  gsap.from(introText, {
+    x: (i) => (i === 0 ? -100 : 100),
+    opacity: 0,
+    duration: 0.8,
+    ease: "ease-in-out",
+    stagger: 0.3,
+    scrollTrigger: { 
+      trigger: '.intro', 
+      start: "top 50%", 
+
+    },
+  });
+}
+
+const homeContent = document.querySelectorAll('.content__txt'); 
+
+gsap.utils.toArray(homeContent).forEach((block) => {
+  gsap.from(block, {
+    x: -100,
+    opacity: 0,
+    duration: 1,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: block,
+      start: "top 85%",
+      toggleActions: "play none none none",
+    },
+  });
+});
 
 //////// Animations steps.html ///////////
 const introAnat = document.querySelector(".anat");
@@ -135,19 +181,19 @@ if (introAnat) {
     ease: "power2.out"
   })
 
-  .from(elements[2], {
-    x: 100,
-    opacity: 0,
-    duration: 1,
-    ease: "power2.out"
-  }, "-=0.6")
+    .from(elements[2], {
+      x: 100,
+      opacity: 0,
+      duration: 1,
+      ease: "power2.out"
+    }, "-=0.6")
 
-  .from(elements[3], {
-    y: -50,
-    opacity: 0,
-    duration: 1,
-    ease: "power2.out"
-  }, "-=0.6");
+    .from(elements[3], {
+      y: -50,
+      opacity: 0,
+      duration: 1,
+      ease: "power2.out"
+    }, "-=0.6");
 }
 
 
@@ -161,7 +207,7 @@ function initStepAnimations() {
     const targets = section.querySelectorAll(
       ".lstep__title, .lstep__sub, .lstep__text"
     );
-    
+
     const tl = gsap
       .timeline({ paused: true })
       .fromTo(
@@ -177,12 +223,12 @@ function initStepAnimations() {
       );
 
     const play = () => tl.timeScale(1).play();
-    const hide = () => tl.timeScale(1.5).reverse(); 
+    const hide = () => tl.timeScale(1.5).reverse();
 
     ScrollTrigger.create({
       trigger: section,
       start: "top 50%",
-      end: "bottom 50%",  
+      end: "bottom 50%",
       onEnter: play,
       onEnterBack: play,
       onLeave: hide,
@@ -194,32 +240,142 @@ function initStepAnimations() {
 initStepAnimations();
 
 
+//// anim visualisation.html ////
+
+const visuTitle = document.querySelector('.title__big');
+
+if (visuTitle) {
+  gsap.from('.title__big, .title__text', {
+    y: 40,
+    opacity: 0,
+    duration: 0.8,
+    ease: "power3.out",
+    stagger: 0.15,
+  });
+
+  gsap.from('.visu__map', {
+    opacity: 0,
+    scale: 0.96,
+    duration: 1,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: '.visu',
+      start: "top 60%",
+      toggleActions: "play none none none",
+    },
+  });
+
+  gsap.from('.visu__selects--field', {
+    y: 30,
+    opacity: 0,
+    duration: 0.6,
+    ease: "power2.out",
+    stagger: 0.15,
+    scrollTrigger: {
+      trigger: '.visu__selects',
+      start: "top 80%",
+      toggleActions: "play none none none",
+    },
+  });
+
+  gsap.from('.num__title', {
+    x: -60,
+    opacity: 0,
+    duration: 0.8,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: '.num__title',
+      start: "top 85%",
+      toggleActions: "play none none none",
+    },
+  });
+
+  gsap.from('.num__data--el', {
+    y: 40,
+    opacity: 0,
+    duration: 0.6,
+    ease: "power2.out",
+    stagger: 0.12,
+    scrollTrigger: {
+      trigger: '.num__data',
+      start: "top 75%",
+      toggleActions: "play none none none",
+    },
+  });
+
+  gsap.from('.num__graph--el', {
+    y: 50,
+    opacity: 0,
+    duration: 0.7,
+    ease: "power2.out",
+    stagger: 0.3,
+    scrollTrigger: {
+      trigger: '.num__graph',
+      start: "top 75%",
+      toggleActions: "play none none none",
+    },
+  });
+
+  gsap.from('.num__txt--el', {
+    y: 40,
+    opacity: 0,
+    duration: 0.7,
+    ease: "power2.out",
+    stagger: 0.2,
+    scrollTrigger: {
+      trigger: '.num__txt',
+      start: "top 60%",
+      toggleActions: "play none none none",
+    },
+  });
+}
+
+
 // accordeon facts.html section 4 //
 
 const tabs = document.querySelectorAll('.reason');
 
 tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
+  tab.addEventListener('click', () => {
 
-        const isActive = tab.classList.contains('active');
+    const isActive = tab.classList.contains('active');
 
-        tabs.forEach(el => {
-            el.classList.remove('active');
-        });
-
-        if (!isActive) {
-            tab.classList.add('active');
-
-            tab.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-
+    tabs.forEach(el => {
+      el.classList.remove('active');
     });
+
+    if (!isActive) {
+      tab.classList.add('active');
+
+      tab.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+
+  });
 });
 
 // anim facts.html //
+
+
+const title = new SplitText(".facts__intro--title", { type: "words" });
+const text = new SplitText(".facts__intro--text", { type: "lines" });
+
+gsap.timeline({ defaults: { ease: "power3.out" } })
+  .from(title.words, {
+    y: 60,
+    opacity: 0,
+    duration: 0.8,
+    stagger: 0.1,
+  })
+  .from(text.lines, {
+    y: 20,
+    opacity: 0,
+    duration: 0.6,
+    stagger: 0.01,
+  }, "-=0.4");
+
 
 function initFactsAnimations() {
   const sections = gsap.utils.toArray(".facts__content");
@@ -231,7 +387,7 @@ function initFactsAnimations() {
 
     const titleTargets = title ? title.children : [];
     const bottomTargets = section.querySelectorAll(
-      ".facts__content--graph, .facts__content--landtype, .facts__content--reason, .facts__content--landtext, .facts__content--sub"
+      ".facts__content--graph, .facts__content--landtype, .facts__content--reason, .facts__content--landtext, .facts__content--sub, .facts__content--tab"
     );
 
     const tl = gsap.timeline({ paused: true });
@@ -243,7 +399,7 @@ function initFactsAnimations() {
         {
           x: 0,
           autoAlpha: 1,
-          duration: 1.2,
+          duration: 1,
           ease: "power3.out",
           stagger: 0.3,
         },
@@ -283,6 +439,30 @@ function initFactsAnimations() {
 
 initFactsAnimations();
 
+
+/// facts moments navigation ///
+var buttonAll = document.querySelectorAll(".tab__btn");
+
+for (let value of buttonAll) {
+  value.addEventListener("click", selectTab);
+}
+function selectTab(event) {
+  let tabAll = document.querySelectorAll(".tab__content");
+
+  for (let value of tabAll) {
+    value.classList.add("tab__content--hidden");
+  }
+
+  let tabId = event.currentTarget.getAttribute("data-tab");
+  let currentTab = document.querySelector("#" + tabId);
+
+  currentTab.classList.remove("tab__content--hidden");
+
+  let activeBtn = document.querySelector(".tab__btn--active");
+
+  activeBtn.classList.remove("tab__btn--active");
+  event.currentTarget.classList.add("tab__btn--active");
+}
 
 /////// years_stat chargé que quand on en a besoin (facts.html) //////
 
@@ -350,7 +530,7 @@ if (factsGraphEl) {
                 },
               },
             },
-            y: { display: false },  
+            y: { display: false },
           },
         },
       });
@@ -409,7 +589,7 @@ if (carbonGraphEl) {
               },
             },
             y: {
-              beginAtZero: true,   
+              beginAtZero: true,
               display: false,
             },
           },
@@ -455,306 +635,306 @@ if (seasonsEl) {
         row.addEventListener('click', () => activate(row));
       });
 
-      activate(rowEls[0]);   
+      activate(rowEls[0]);
     })
     .catch((err) => console.error('Impossible de charger les saisons :', err));
 }
 
 /////// Carte visualisatio.html //////
 
-const mapContainer = document.querySelector('#map'); 
+const mapContainer = document.querySelector('#map');
 
 if (mapContainer) {
   const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
-const map = L.map('map', {
-  preferCanvas: true,
-  minZoom: 2,
-  maxBounds: [[-85, -180], [85, 180]],
-  maxBoundsViscosity: 1,
-}).setView([20, 0], 2);
+  const map = L.map('map', {
+    preferCanvas: true,
+    minZoom: 2,
+    maxBounds: [[-85, -180], [85, 180]],
+    maxBoundsViscosity: 1,
+  }).setView([20, 0], 2);
 
-const key = import.meta.env.VITE_CARTO_KEY;
+  const key = import.meta.env.VITE_CARTO_KEY;
 
-L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${key}`, {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-  maxZoom: 20,
-}).addTo(map);
+  L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${key}`, {
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+    maxZoom: 20,
+  }).addTo(map);
 
-const firesLayer = L.layerGroup().addTo(map); 
-let lastRequest = 0;
-
-
-async function loadFires(year, month) {
-  const res = await fetch(`./api/fires.php?year=${year}&month=${month}`);
-  if (!res.ok) throw new Error(`API fires ${res.status}`);
-  return res.json();
-}
-
-async function loadStats(year, month) {
-  const res = await fetch(`./api/month_stats.php?year=${year}&month=${month}`);
-  if (!res.ok) throw new Error(`API stats ${res.status}`);
-  return res.json();
-}
-
-const detectionsEl = document.querySelector('.el__num--detections');
-const activeDaysEl = document.querySelector('.el__num--active');
-const peakDayEl = document.querySelector('.el__num--peak')
+  const firesLayer = L.layerGroup().addTo(map);
+  let lastRequest = 0;
 
 
+  async function loadFires(year, month) {
+    const res = await fetch(`./api/fires.php?year=${year}&month=${month}`);
+    if (!res.ok) throw new Error(`API fires ${res.status}`);
+    return res.json();
+  }
 
-// graph jour par jour avce le peak en évidence //
+  async function loadStats(year, month) {
+    const res = await fetch(`./api/month_stats.php?year=${year}&month=${month}`);
+    if (!res.ok) throw new Error(`API stats ${res.status}`);
+    return res.json();
+  }
 
-const bydayEl = document.querySelector('.el__graph--byday');
+  const detectionsEl = document.querySelector('.el__num--detections');
+  const activeDaysEl = document.querySelector('.el__num--active');
+  const peakDayEl = document.querySelector('.el__num--peak')
 
-let bydayCanvas = null;
-let bydayChart = null;
 
-if (bydayEl) {
+
+  // graph jour par jour avce le peak en évidence //
+
+  const bydayEl = document.querySelector('.el__graph--byday');
+
+  let bydayCanvas = null;
+  let bydayChart = null;
+
+  if (bydayEl) {
     bydayCanvas = document.createElement('canvas');
     bydayEl.appendChild(bydayCanvas);
-}
-
-function showByDay(s) {
-  const counts = Array(s.days_in_month).fill(null);
-  s.daily.forEach((d) => { counts[Number(d.date.slice(8, 10)) - 1] = d.n; });
-
-  const labels = counts.map((_, i) => i + 1);
-  const peakIndex = s.peak_date ? Number(s.peak_date.slice(8, 10)) - 1 : -1;
-  const radius = counts.map((_, i) => (i === peakIndex ? 7 : 0)); 
-
-  if (bydayChart) {
-    bydayChart.data.labels = labels;
-    bydayChart.data.datasets[0].data = counts;
-    bydayChart.data.datasets[0].pointRadius = radius;
-    bydayChart.data.datasets[0].pointHoverRadius = radius.map((r) => r || 4);
-    bydayChart.update();
-    return;
   }
 
-  bydayChart = new Chart(bydayCanvas, {
-    type: 'line',
-    data: {
-      labels,
-      datasets: [{
-        data: counts,
-        borderColor: '#3DDC7A',       
-        borderWidth: 4,
-        tension: 0.4,                       
-        cubicInterpolationMode: 'monotone',  
-        borderJoinStyle: 'round',           
-        borderCapStyle: 'round',                   
-        spanGaps: false,              
-        pointRadius: radius,
-        pointHoverRadius: radius.map((r) => r || 4),
-        pointBackgroundColor: '#3DDC7A',   
-        pointBorderColor: '#fafafa',
-        pointBorderWidth: 2,
-      }],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: { duration: 400 },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            title: (items) => `Day ${items[0].label}`,
-            label: (item) => `${item.parsed.y.toLocaleString('en-US')} detections`,
+  function showByDay(s) {
+    const counts = Array(s.days_in_month).fill(null);
+    s.daily.forEach((d) => { counts[Number(d.date.slice(8, 10)) - 1] = d.n; });
+
+    const labels = counts.map((_, i) => i + 1);
+    const peakIndex = s.peak_date ? Number(s.peak_date.slice(8, 10)) - 1 : -1;
+    const radius = counts.map((_, i) => (i === peakIndex ? 7 : 0));
+
+    if (bydayChart) {
+      bydayChart.data.labels = labels;
+      bydayChart.data.datasets[0].data = counts;
+      bydayChart.data.datasets[0].pointRadius = radius;
+      bydayChart.data.datasets[0].pointHoverRadius = radius.map((r) => r || 4);
+      bydayChart.update();
+      return;
+    }
+
+    bydayChart = new Chart(bydayCanvas, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [{
+          data: counts,
+          borderColor: '#3DDC7A',
+          borderWidth: 4,
+          tension: 0.4,
+          cubicInterpolationMode: 'monotone',
+          borderJoinStyle: 'round',
+          borderCapStyle: 'round',
+          spanGaps: false,
+          pointRadius: radius,
+          pointHoverRadius: radius.map((r) => r || 4),
+          pointBackgroundColor: '#3DDC7A',
+          pointBorderColor: '#fafafa',
+          pointBorderWidth: 2,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 400 },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: (items) => `Day ${items[0].label}`,
+              label: (item) => `${item.parsed.y.toLocaleString('en-US')} detections`,
+            },
+          },
+        },
+        layout: { padding: { top: 10, right: 10 } },
+        scales: {
+          x: {
+            display: true,
+            grid: { display: false },
+            border: { color: 'rgba(255, 255, 255, 0.35)' },
+            ticks: {
+              color: '#c9c9c4',
+              font: { size: 12 },
+              maxTicksLimit: 6,
+              maxRotation: 0,
+            },
+          },
+          y: {
+            display: false,
           },
         },
       },
-      layout: { padding: { top: 10, right: 10 } },  
-      scales: {
-        x: {
-          display: true,
-          grid: { display: false },
-          border: { color: 'rgba(255, 255, 255, 0.35)' },   
-          ticks: {
-            color: '#c9c9c4',
-            font: { size: 12 },
-            maxTicksLimit: 6,      
-            maxRotation: 0,
-          },
-        },
-        y: {
-          display: false,
-        },
-      },
-    },
-  });
-}
+    });
+  }
 
 
 
-// graph comparatif entre un même mois sur plusieurs années, en fonction du mois choisit
-const sameYearsEl = document.querySelector('.el__graph--sameyears');
+  // graph comparatif entre un même mois sur plusieurs années, en fonction du mois choisit
+  const sameYearsEl = document.querySelector('.el__graph--sameyears');
 
-let sameYearsCanvas = null;
-let sameYearsChart = null;
+  let sameYearsCanvas = null;
+  let sameYearsChart = null;
 
-if (sameYearsEl) {
+  if (sameYearsEl) {
     sameYearsCanvas = document.createElement('canvas');
     sameYearsEl.appendChild(sameYearsCanvas);
-}
-
-function showSameYears(s) {
-  const labels = s.same_month_years.map((y) => y.year);
-  const values = s.same_month_years.map((y) => y.n);
-  const colors = s.same_month_years.map((y) => y.year === s.year ? 'rgba(111, 220, 125, 1)' : 'rgba(111, 220, 125, 0.5)');
-
-  if (sameYearsChart) {
-    sameYearsChart.data.labels = labels;
-    sameYearsChart.data.datasets[0].data = values;
-    sameYearsChart.data.datasets[0].backgroundColor = colors;
-    sameYearsChart.update();
-    return;
   }
 
-  sameYearsChart = new Chart(sameYearsCanvas, {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [{
-        data: values,
-        backgroundColor: colors,
-        borderRadius: 3,
-        barPercentage: 0.75,   
-      }],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: { duration: 400 },
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: (item) => `${item.parsed.y.toLocaleString('en-US')} detections`,
+  function showSameYears(s) {
+    const labels = s.same_month_years.map((y) => y.year);
+    const values = s.same_month_years.map((y) => y.n);
+    const colors = s.same_month_years.map((y) => y.year === s.year ? 'rgba(111, 220, 125, 1)' : 'rgba(111, 220, 125, 0.5)');
+
+    if (sameYearsChart) {
+      sameYearsChart.data.labels = labels;
+      sameYearsChart.data.datasets[0].data = values;
+      sameYearsChart.data.datasets[0].backgroundColor = colors;
+      sameYearsChart.update();
+      return;
+    }
+
+    sameYearsChart = new Chart(sameYearsCanvas, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          data: values,
+          backgroundColor: colors,
+          borderRadius: 3,
+          barPercentage: 0.75,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 400 },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (item) => `${item.parsed.y.toLocaleString('en-US')} detections`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            border: { color: 'rgba(255, 255, 255, 0.35)' },
+            ticks: { color: '#c9c9c4', font: { size: 12 } },
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(255, 255, 255, 0.08)' },
+            border: { display: false },
+            ticks: {
+              color: '#c9c9c4',
+              font: { size: 12 },
+              maxTicksLimit: 4,
+              callback: (v) => (v >= 1e6 ? `${v / 1e6}M` : v >= 1e3 ? `${v / 1e3}k` : v),
+            },
           },
         },
       },
-      scales: {
-        x: {
-          grid: { display: false },
-          border: { color: 'rgba(255, 255, 255, 0.35)' },
-          ticks: { color: '#c9c9c4', font: { size: 12 } },
-        },
-        y: {
-          beginAtZero: true,
-          grid: { color: 'rgba(255, 255, 255, 0.08)' },
-          border: { display: false },
-          ticks: {
-            color: '#c9c9c4',
-            font: { size: 12 },
-            maxTicksLimit: 4,
-            callback: (v) => (v >= 1e6 ? `${v / 1e6}M` : v >= 1e3 ? `${v / 1e3}k` : v),
-          },
-        },
-      },
-    },
-  });
-}
+    });
+  }
 
 
 
-const countryEl = document.querySelector('.el__graph--country');
-const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-const SHORT_NAMES = { CD: 'DRC', CG: 'Congo', US: 'USA', GB: 'UK', RU: 'Russia' };   
+  const countryEl = document.querySelector('.el__graph--country');
+  const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+  const SHORT_NAMES = { CD: 'DRC', CG: 'Congo', US: 'USA', GB: 'UK', RU: 'Russia' };
 
-function countryName(code) {
-  if (SHORT_NAMES[code]) return SHORT_NAMES[code];
-  try { return regionNames.of(code) || code; } catch { return code; }
-}
+  function countryName(code) {
+    if (SHORT_NAMES[code]) return SHORT_NAMES[code];
+    try { return regionNames.of(code) || code; } catch { return code; }
+  }
 
-function showCountries(s) {
-  const top = s.top_countries;
-  const max = top.length ? top[0].n : 1; 
+  function showCountries(s) {
+    const top = s.top_countries;
+    const max = top.length ? top[0].n : 1;
 
-  countryEl.innerHTML = top.map((c) => `
+    countryEl.innerHTML = top.map((c) => `
     <span class="el__country-name">${countryName(c.code)}</span>
     <span class="el__country-bar" style="--w: ${(c.n / max) * 100}%"></span>
   `).join('');
-}
-
-
-function showStats(s) {
-  detectionsEl.textContent = s.detections.toLocaleString('en-US'); 
-  activeDaysEl.textContent = s.active_days;
-  peakDayEl.textContent = s.peak_date
-  ? new Date(`${s.peak_date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-  : '-';
-  showByDay(s); 
-  showSameYears(s);
-  showCountries(s);
-}
-
-async function showMonth(year, month) {
-  const id = ++lastRequest;
-  try {
-    const [cells, stats] = await Promise.all([
-      loadFires(year, month),
-      loadStats(year, month),
-    ]);
-
-    if (id !== lastRequest) return; 
-
-    showStats(stats);
-
-    firesLayer.clearLayers();
-    cells.forEach((c) => {
-      L.circleMarker([c.lat, c.lon], {
-        radius: Math.min(3 + Math.sqrt(c.n), 20),
-        stroke: false,
-        fillColor: '#C2410C',
-        fillOpacity: 0.55,
-      }).addTo(firesLayer);
-    });
-  } catch (err) {
-    console.error('Impossible de charger les données :', err);
-  }
-}
-
-map.scrollWheelZoom.disable();
-
-/////// sélecteurs années et mois //////
-
-function initPicker({ years, year, month, onChange }) {
-  const yearEl  = document.querySelector('#year');
-  const monthEl = document.querySelector('#month');
-  const boxEl   = document.querySelector('.visu__selects--field-month');
-  const valueEl = boxEl.querySelector('.value');
-  const ticksEl = boxEl.querySelector('.ticks');
-
-  yearEl.innerHTML  = years.map((y) => `<option value="${y}">${y}</option>`).join('');
-  ticksEl.innerHTML = '<span></span>'.repeat(12);
-  yearEl.value  = year;
-  monthEl.value = month;
-
-
-  function render() {
-    const m = Number(monthEl.value);
-    valueEl.textContent = MONTHS[m - 1];
-    boxEl.style.setProperty('--p', (m - 1) / 11);
   }
 
-  function notify() {
-    onChange(Number(yearEl.value), Number(monthEl.value));
+
+  function showStats(s) {
+    detectionsEl.textContent = s.detections.toLocaleString('en-US');
+    activeDaysEl.textContent = s.active_days;
+    peakDayEl.textContent = s.peak_date
+      ? new Date(`${s.peak_date}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      : '-';
+    showByDay(s);
+    showSameYears(s);
+    showCountries(s);
   }
 
-  monthEl.addEventListener('input', render);   
-  monthEl.addEventListener('change', notify);  
-  yearEl.addEventListener('change', notify);
+  async function showMonth(year, month) {
+    const id = ++lastRequest;
+    try {
+      const [cells, stats] = await Promise.all([
+        loadFires(year, month),
+        loadStats(year, month),
+      ]);
 
-  render();
-  notify();
-}
+      if (id !== lastRequest) return;
 
-initPicker({
-  years: Array.from({ length: 11 }, (_, i) => 2022 - i), 
-  year: 2022,
-  month: 7,
-  onChange: showMonth,
-});
+      showStats(stats);
+
+      firesLayer.clearLayers();
+      cells.forEach((c) => {
+        L.circleMarker([c.lat, c.lon], {
+          radius: Math.min(3 + Math.sqrt(c.n), 20),
+          stroke: false,
+          fillColor: '#C2410C',
+          fillOpacity: 0.55,
+        }).addTo(firesLayer);
+      });
+    } catch (err) {
+      console.error('Impossible de charger les données :', err);
+    }
+  }
+
+  map.scrollWheelZoom.disable();
+
+  /////// sélecteurs années et mois //////
+
+  function initPicker({ years, year, month, onChange }) {
+    const yearEl = document.querySelector('#year');
+    const monthEl = document.querySelector('#month');
+    const boxEl = document.querySelector('.visu__selects--field-month');
+    const valueEl = boxEl.querySelector('.value');
+    const ticksEl = boxEl.querySelector('.ticks');
+
+    yearEl.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join('');
+    ticksEl.innerHTML = '<span></span>'.repeat(12);
+    yearEl.value = year;
+    monthEl.value = month;
+
+
+    function render() {
+      const m = Number(monthEl.value);
+      valueEl.textContent = MONTHS[m - 1];
+      boxEl.style.setProperty('--p', (m - 1) / 11);
+    }
+
+    function notify() {
+      onChange(Number(yearEl.value), Number(monthEl.value));
+    }
+
+    monthEl.addEventListener('input', render);
+    monthEl.addEventListener('change', notify);
+    yearEl.addEventListener('change', notify);
+
+    render();
+    notify();
+  }
+
+  initPicker({
+    years: Array.from({ length: 11 }, (_, i) => 2022 - i),
+    year: 2022,
+    month: 7,
+    onChange: showMonth,
+  });
 }

@@ -1,125 +1,143 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AFTERBURN - The Visualisation</title>
-    <link rel="stylesheet" href="src/style.scss">
-    <link rel="stylesheet" href="https://use.typekit.net/hxm1ceu.css">
-  </head>
-  <body class="body__visu">
 
-    <header>
-      <nav class="menu">
-          <a class="menu__logo menu__logo--green" href="index.html"></a>
-          <ul class="menu__links menu__links--hidden">
-              <li><a class="menu__links--el menu__links--el-green" href="steps.html">The Anatomy</a></li>
-              <li><a class="menu__links--el menu__links--el-green menu__links--el-active active__green" href="visualisation.html">The Visualisation</a></li>
-              <li><a class="menu__links--el menu__links--el-green" href="facts.html">The Facts</a></li>
-          </ul> 
-          <button class="menu__burger">
-                <span></span>
-                <span></span>
-                <span></span>
-          </button>
-      </nav>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFTERBURN - The Visualisation</title>
+  <link rel="stylesheet" href="src/style.scss">
+  <link rel="stylesheet" href="https://use.typekit.net/hxm1ceu.css">
+</head>
 
-    <main>
-      <div class="title">
-        <h1 class="title__big">seen from <span>above</span></h1>
-        <p class="title__text">Each point is a fire detected by satellite. Move&nbsp;through time, zoom from the world to a single country, and&nbsp;set&nbsp;the&nbsp;year. </p>
-      </div>
-  
-      <div class="visu">
-        <div class="visu__map" id="map"></div>
-      
-        <div class="visu__selects">
-          <div class="visu__selects--field">
-            <label class="visu__selects--field-label" for="year">Pick a Year</label>
-            <select class="visu__selects--field-dropdown" id="year"></select>
-          </div>
-      
-          <div class="visu__selects--field visu__selects--month">
-            <label class="visu__selects--field-label" for="month">Pick a Month</label>
-            <div class="visu__selects--field-month">
-              <div class="control">
-                <div class="ticks"></div>
-                <input class="range" id="month" type="range" min="1" max="12" step="1" value="7">
-              </div>
-              <output class="value" for="month">JAN</output>
+<body class="body__visu">
+
+  <header>
+    <nav class="menu">
+      <a class="menu__logo menu__logo--green" href="index.html"></a>
+      <ul class="menu__links menu__links--hidden">
+        <li><a class="menu__links--el menu__links--el-green" href="steps.html">The Anatomy</a></li>
+        <li><a class="menu__links--el menu__links--el-green menu__links--el-active active__green"
+            href="visualisation.html">The Visualisation</a></li>
+        <li><a class="menu__links--el menu__links--el-green" href="facts.html">The Facts</a></li>
+      </ul>
+      <button class="menu__burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="title">
+      <h1 class="title__big">seen from <span>above</span></h1>
+      <p class="title__text">Each point is a fire detected by satellite. Move&nbsp;through time, zoom from the world to
+        a single country, and&nbsp;set&nbsp;the&nbsp;year. </p>
+    </div>
+
+    <div class="visu">
+      <div class="visu__map" id="map"></div>
+
+      <div class="visu__selects">
+        <div class="visu__selects--field">
+          <label class="visu__selects--field-label" for="year">Pick a Year</label>
+          <select class="visu__selects--field-dropdown" id="year"></select>
+        </div>
+
+        <div class="visu__selects--field visu__selects--month">
+          <label class="visu__selects--field-label" for="month">Pick a Month</label>
+          <div class="visu__selects--field-month">
+            <div class="control">
+              <div class="ticks"></div>
+              <input class="range" id="month" type="range" min="1" max="12" step="1" value="7">
             </div>
+            <output class="value" for="month">JAN</output>
           </div>
         </div>
       </div>
-  
-      <section class="num">
-        <h2 class="num__title">
-          <span>—</span> the <span class="green num__title--span">numbers</span></h2>
-  
-        <div class="num__data">
-          <div class="num__data--el">
-            <span class="el__title">detections</span>
-            <span class="el__num green el__num--detections"></span>
-          </div>
-          <div class="num__data--el">
-            <span class="el__title">active days</span>
-            <span class="el__num green el__num--active"></span>
-          </div>
-          <div class="num__data--el">
-            <span class="el__title">peak day</span>
-            <span class="el__num green el__num--peak"></span>
-          </div>
-          <div class="num__data--el">
-            <span class="el__title">burned area</span>
-            <span class="el__num green">--</span>
-          </div>
-        </div>
-  
-        <div class="num__graph">
-          <div class="num__graph--el num__graph--el-1">
-            <span class="el__title el__title--graph">day by day</span>
-            <div class="el__graph el__graph--byday"></div>
-            <span class="el__sub">Peak Day: <span></span></span>
-          </div>
-          <div class="num__graph--el num__graph--el-2">
-            <span class="el__title el__title--graph">same month, other years</span>
-            <div class="el__graph el__graph--sameyears"></div>
-            <span class="el__sub">Peak : <span></span></span>
-          </div>
-          <div class="num__graph--el num__graph--el-3">
-            <span class="el__title el__title--graph">most detections</span>
-            <div class="el__graph el__graph--country"></div>
-          </div>
-        </div>
-  
-        <div class="num__txt">
-          <div class="num__txt--el">
-            <h3>How to read this map</h3>
-            <p>Each dot is a satellite detection, not a single fire. A sensor picks up the heat of an active fire. One large fire can appear as dozens of dots, and a day without dots does not mean a day without fire.</p>
-            <p>What the map cannot see. A satellite passes over each place about twice a day, so short fires can be missed. Very small fires, and fires hidden by thick cloud or smoke, may not be detected either.</p>
-            <p>Not every dot is a wildfire. Some detections come from agricultural burning, prescribed fires or industrial heat. [Detections flagged as non-vegetation sources are removed.]</p>
-            <p>How to use it. Choose a year and a month, then slide through the days. Zoom from the world to a continent or a country. Compare the same month across years: comparing different months is misleading, because fire seasons differ.</p>
-            <p>Two different measures. “Detections” counts satellite points. </p>
-            <p>“Burned area” is a separate measurement, in hectares, from another satellite product. One cannot be converted into the other.</p>
-          </div>
-          <div class="num__txt--el">
-            <h3>Credits</h3>
-            <p><span class="green bold">Fire detections:</span> VIIRS 375 m active-fire data from the Suomi NPP satellite (standard processing, 2012–2022). Data and imagery from NASA's Fire Information for Resource Management System (FIRMS), part of NASA's LANCE and ESDIS.</p>
-            <p><span class="green bold">Burned area:</span> Global Fire Emissions Database, version 5.1 (GFED5.1), monthly data summed worldwide, 2012–2022. Chen, Y., Hall, J., van Wees, D., Andela, N., Hantson, S., Giglio, L., van der Werf, G. R., Morton, D. C., & Randerson, J. T. (2023). Multi-decadal trends and variability in burned area from the fifth version of the Global Fire Emissions Database (GFED5). Earth System Science Data, 15, 5227–5259. Data licensed under CC BY 4.0.</p>
-            <p><span class="green bold">Map:</span> © OpenStreetMap contributors, © CARTO. Built with Leaflet.</p>
-          </div>
-        </div>
-      </section>
-    </main>
+    </div>
 
-    <footer class="footer">
-      <img src="./src/assets/images/logo_afterburn_green.svg" alt="logo afterburn" class="footer__logo">
-      <div class="footer__links">
-        <a href="credits.html" class="footer__links--el">Credits</a>
-        <span>©2026 — Aurélien Feye</span>
+    <section class="num">
+      <h2 class="num__title">
+        <span>—</span> the <span class="green num__title--span">numbers</span>
+      </h2>
+
+      <div class="num__data">
+        <div class="num__data--el">
+          <span class="el__title">detections</span>
+          <span class="el__num green el__num--detections"></span>
+        </div>
+        <div class="num__data--el">
+          <span class="el__title">active days</span>
+          <span class="el__num green el__num--active"></span>
+        </div>
+        <div class="num__data--el">
+          <span class="el__title">peak day</span>
+          <span class="el__num green el__num--peak"></span>
+        </div>
+        <div class="num__data--el">
+          <span class="el__title">burned area</span>
+          <span class="el__num green">--</span>
+        </div>
       </div>
-    </footer>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+      <div class="num__graph">
+        <div class="num__graph--el num__graph--el-1">
+          <span class="el__title el__title--graph">day by day</span>
+          <div class="el__graph el__graph--byday"></div>
+          <span class="el__sub">Peak Day: <span></span></span>
+        </div>
+        <div class="num__graph--el num__graph--el-2">
+          <span class="el__title el__title--graph">same month, other years</span>
+          <div class="el__graph el__graph--sameyears"></div>
+          <span class="el__sub">Peak : <span></span></span>
+        </div>
+        <div class="num__graph--el num__graph--el-3">
+          <span class="el__title el__title--graph">most detections</span>
+          <div class="el__graph el__graph--country"></div>
+        </div>
+      </div>
+
+      <div class="num__txt">
+        <div class="num__txt--el">
+          <h3>How to read this map</h3>
+          <p>Each dot is a satellite detection, not a single fire. A sensor picks up the heat of an active fire. One
+            large fire can appear as dozens of dots, and a day without dots does not mean a day without fire.</p>
+          <p>What the map cannot see. A satellite passes over each place about twice a day, so short fires can be
+            missed. Very small fires, and fires hidden by thick cloud or smoke, may not be detected either.</p>
+          <p>Not every dot is a wildfire. Some detections come from agricultural burning, prescribed fires or industrial
+            heat. [Detections flagged as non-vegetation sources are removed.]</p>
+          <p>How to use it. Choose a year and a month, then slide through the days. Zoom from the world to a continent
+            or a country. Compare the same month across years: comparing different months is misleading, because fire
+            seasons differ.</p>
+          <p>Two different measures. “Detections” counts satellite points. </p>
+          <p>“Burned area” is a separate measurement, in hectares, from another satellite product. One cannot be
+            converted into the other.</p>
+        </div>
+        <div class="num__txt--el">
+          <h3>Credits</h3>
+          <p><span class="green bold">Fire detections:</span> VIIRS 375 m active-fire data from the Suomi NPP satellite
+            (standard processing, 2012–2022). Data and imagery from NASA's Fire Information for Resource Management
+            System (FIRMS), part of NASA's LANCE and ESDIS.</p>
+          <p><span class="green bold">Burned area:</span> Global Fire Emissions Database, version 5.1 (GFED5.1), monthly
+            data summed worldwide, 2012–2022. Chen, Y., Hall, J., van Wees, D., Andela, N., Hantson, S., Giglio, L., van
+            der Werf, G. R., Morton, D. C., & Randerson, J. T. (2023). Multi-decadal trends and variability in burned
+            area from the fifth version of the Global Fire Emissions Database (GFED5). Earth System Science Data, 15,
+            5227–5259. Data licensed under CC BY 4.0.</p>
+          <p><span class="green bold">Map:</span> © OpenStreetMap contributors, © CARTO. Built with Leaflet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="./src/assets/images/logo_afterburn_green.svg" alt="logo afterburn" class="footer__logo">
+    <div class="footer__links">
+      <a href="credits.html" class="footer__links--el">Credits</a>
+      <span>©2026 — Aurélien Feye</span>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
